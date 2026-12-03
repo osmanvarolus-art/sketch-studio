@@ -13,11 +13,11 @@ page open, the gallery, and hears a short voice ping after every round.
 
 As a Claude Code plugin (skill `/sketch-studio`):
 
-    /plugin install sketch-studio --marketplace <owner>/<repo>
+    /plugin install sketch-studio --marketplace osmanvarolus-art/sketch-studio
 
 The app itself (Node 20+, any Chromium-family browser):
 
-    git clone <repo> sketch-studio && cd sketch-studio && npm ci
+    git clone https://github.com/osmanvarolus-art/sketch-studio && cd sketch-studio && npm ci
     tools/studio.sh up && tools/studio.sh gallery
 
 ## Commands

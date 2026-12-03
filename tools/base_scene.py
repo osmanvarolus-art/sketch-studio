@@ -111,4 +111,4 @@ poly([(1660,490),(1690,486),(1680,496)],"#e03131","#a61e1e")
 tag(90)
 rect(X,0,W,H,"transparent","#343a40",sw=4,rough=1); E[-1]["covers"]=["woman","lamp","tower"]
 E.append(dict(z=Z[0],part=Z[1],type="text",x=X+300,y=H-50,text="Paris at golden hour",fontSize=36,strokeColor="#5c3d2e"))
-print(len(E)); json.dump(E,open("/home/omarchi-os/Learning/sketch-to-build-v2/tools/base-scene.json","w"))
+print(len(E)); json.dump(E,open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)),"base-scene.json"),"w"))

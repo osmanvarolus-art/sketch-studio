@@ -22,7 +22,7 @@ App repo: the directory that contains this skill's `../../tools/studio.sh` (on t
 $STUDIO/tools/studio.sh up            # server on 5191 (systemd user unit if present, else nohup)
 $STUDIO/tools/studio.sh gallery       # tell the owner this address once; he keeps it open
 ```
-First install on a new machine: `git clone <repo> && cd <repo> && npm ci` (Node 20+, any Chromium-family browser).
+First install on a new machine: `git clone https://github.com/osmanvarolus-art/sketch-studio && cd sketch-studio && npm ci` (Node 20+, any Chromium-family browser).
 
 ## 2. New canvas
 Pick a short name (`a-z 0-9 -`). Write `regions.json` first: `frame` (the painting box, default `[1400,0,900,1050]`),
