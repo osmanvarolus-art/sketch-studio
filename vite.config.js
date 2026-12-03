@@ -24,7 +24,8 @@ const st = (c) => { if (!state.has(c)) state.set(c, { queue: [], pending: new Ma
 const dirOf = (c, sub = '') => path.join(root, c, sub)
 const exists = (c) => fs.existsSync(path.join(root, c, 'regions.json'))
 const canvasOf = (req) => new URL(req.originalUrl || req.url, 'http://x').searchParams.get('canvas') || 'paris'
-const closed = (c) => new Set(fs.readdirSync(dirOf(c, 'rounds')).map((f) => /^round-(\d+)\.done\.json$/.exec(f)).filter(Boolean).map((m) => +m[1]))
+const ls = (d) => { try { return fs.readdirSync(d) } catch (e) { return [] } }
+const closed = (c) => new Set(ls(dirOf(c, 'rounds')).map((f) => /^round-(\d+)\.done\.json$/.exec(f)).filter(Boolean).map((m) => +m[1]))
 const body = (req) => new Promise((ok) => { const ch = []; req.on('data', (x) => ch.push(x)); req.on('end', () => ok(Buffer.concat(ch))) })
 const json = (res, code, obj) => { res.statusCode = code; res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(obj)) }
 const tell = (c) => { for (const p of st(c).painters) p.write('data: draw\n\n') }
@@ -96,6 +97,7 @@ const studio = () => ({
       s.pending.delete(b.round)
       fs.writeFileSync(dirOf(c, `rounds/round-${b.round}.done.json`), JSON.stringify({ canvas: c, ...b, at: new Date().toISOString() }, null, 1))
       const frame = dirOf(c, 'captures/frame.png')
+      fs.mkdirSync(dirOf(c, 'rounds'), { recursive: true })
       if (fs.existsSync(frame)) fs.copyFileSync(frame, dirOf(c, `captures/round-${pad(b.round)}.png`))
       broadcast({ canvas: c, round: b.round, verified: b.verified, at: Date.now() })
       notify(c, b.round, b.verified, b.count)
@@ -110,7 +112,7 @@ const studio = () => ({
       const list = fs.readdirSync(root).filter((c) => NAME.test(c) && exists(c)).map((c) => {
         const rounds = [...closed(c)].sort((a, b) => a - b)
         const last = rounds.length ? JSON.parse(fs.readFileSync(dirOf(c, `rounds/round-${rounds.at(-1)}.done.json`), 'utf8')) : null
-        const history = fs.readdirSync(dirOf(c, 'captures')).filter((f) => /^round-\d+\.png$/.test(f)).sort()
+        const history = ls(dirOf(c, 'captures')).filter((f) => /^round-\d+\.png$/.test(f)).sort()
         return { name: c, rounds, last_at: last?.at || null, last_verified: last?.verified ?? null, history, painter_online: st(c).painters.size > 0 }
       }).sort((a, b) => String(b.last_at).localeCompare(String(a.last_at)))
       json(res, 200, list)
@@ -125,8 +127,9 @@ const studio = () => ({
     const save = (name) => per(async (req, res, c) => {
       if (req.method !== 'POST') return json(res, 405, {})
       const buf = await body(req)
+      fs.mkdirSync(dirOf(c, 'captures'), { recursive: true })
       if (name === 'capture') {
-        const n = fs.readdirSync(dirOf(c, 'captures')).filter((f) => /^capture-\d+\.png$/.test(f)).length + 1
+        const n = ls(dirOf(c, 'captures')).filter((f) => /^capture-\d+\.png$/.test(f)).length + 1
         const file = dirOf(c, `captures/capture-${String(n).padStart(3, '0')}.png`)
         fs.writeFileSync(file, buf); fs.copyFileSync(file, dirOf(c, 'captures/latest.png')); return json(res, 200, { file, n })
       }

@@ -1,4 +1,6 @@
 node_modules
-captures
 canvases-archive
 canvases/*/scene-data.json.tmp
+canvases/*/captures/*
+!canvases/*/captures/round-*.png
+!canvases/*/captures/frame.png
