@@ -30,7 +30,13 @@ const bump = (e, patch) => ({ ...e, ...patch, version: e.version + 1, versionNon
 function build(items, round) {
   const out = []
   for (const it of items) {
-    const { z, part, covers, ...skel } = it
+    const { z, part, covers, id, ...skel } = it
+    // Excalidraw needs the first point of a line at [0,0]; shift absolute points into x/y instead of losing them.
+    if ((skel.type === 'line' || skel.type === 'arrow') && Array.isArray(skel.points) && skel.points.length) {
+      const [px, py] = skel.points[0]
+      skel.x = (skel.x || 0) + px; skel.y = (skel.y || 0) + py
+      skel.points = skel.points.map(([a, b]) => [a - px, b - py])
+    }
     for (const el of convertToExcalidrawElements([skel])) out.push({ ...el, locked: true, customData: { z: z ?? 50, round, part: part || null } })
   }
   return out
@@ -103,7 +109,7 @@ function App() {
       fit(a)
       await new Promise((ok) => setTimeout(ok, 300))
       await captureAll()
-      await fetch('/api/applied', { method: 'POST', body: JSON.stringify({ round, ids: made.map((e) => e.id), count: made.length, viewport: viewport() }) })
+      await fetch('/api/applied', { method: 'POST', body: JSON.stringify({ round, ids: made.map((e) => e.id), count: made.length, drawn: made.map((e) => { const [a, b, c, d] = getCommonBounds([e]); return [Math.round(a), Math.round(b), Math.round(c - a), Math.round(d - b)] }), intended: shapes.length, viewport: viewport() }) })
       setStatus(`Round ${round}: ${made.length} shapes drawn`)
     }
   }, [captureAll])

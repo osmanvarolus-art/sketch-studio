@@ -10,12 +10,13 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
-import { checkBrief } from './checker.js'
+import { checkBrief, bbox, COMMANDS } from './checker.js'
 
 const dir = path.resolve('captures')
 const roundsDir = path.resolve('rounds')
 const cfgFile = path.resolve('regions.json')
 let queue = []
+const pending = new Map()
 const clients = new Set()
 const loadCfg = () => JSON.parse(fs.readFileSync(cfgFile, 'utf8'))
 const closed = () => new Set(fs.readdirSync(roundsDir).map((f) => /^round-(\d+)\.done\.json$/.exec(f)).filter(Boolean).map((m) => +m[1]))
@@ -47,6 +48,7 @@ const handoff = () => ({
       if (!preview && closed().has(round)) return json(res, 409, { error: `round ${round} is closed (done file exists); send fixes as a new round or undo-round` })
       const r = checkBrief(round, items, loadCfg())
       if (!r.ok) return json(res, 422, { rejected: true, errors: r.errors })
+      if (!preview) pending.set(round, items)
       queue.push({ round, preview, items }); notify()
       json(res, 200, { queued: items.length, round, preview })
     }
@@ -60,6 +62,14 @@ const handoff = () => ({
     })
     use('/api/applied', async (req, res) => {
       const b = JSON.parse((await body(req)).toString())
+      const asked = (pending.get(b.round) || []).filter((it) => it.type && !COMMANDS.has(it.type))
+      b.drift = []
+      asked.forEach((it, i) => {
+        const want = bbox(it), got = (b.drawn || [])[i]
+        if (!got || Math.abs(got[0] - want[0]) > 12 || Math.abs(got[1] - want[1]) > 12) b.drift.push({ item: i, want: want.map(Math.round), got })
+      })
+      b.verified = b.drift.length === 0 && (b.drawn || []).length === asked.length
+      pending.delete(b.round)
       fs.writeFileSync(path.join(roundsDir, `round-${b.round}.done.json`), JSON.stringify({ ...b, at: new Date().toISOString() }, null, 1))
       json(res, 200, {})
     })

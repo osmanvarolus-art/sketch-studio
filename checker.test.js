@@ -19,3 +19,6 @@ test('river strip (round 8) in front of her legs rejected', () => {
 })
 test('line bbox uses points', () => assert.equal(checkBrief(1, [{ type: 'line', x: 2290, y: 10, points: [[0, 0], [20, 0]], z: 50 }], cfg).ok, false))
 test('commands skip shape rules', () => assert.equal(checkBrief(1, [{ type: 'view', x: 0, y: 0, w: 1, h: 1 }], cfg).ok, true))
+test('missing x rejected (NaN hole from run 2)', () => assert.match(checkBrief(1, [{ type: 'rectangle', y: 10, width: 5, height: 5, z: 50 }], cfg).errors[0], /non-numeric x/))
+test('line without points rejected', () => assert.match(checkBrief(1, [{ type: 'line', x: 1500, y: 10, z: 50 }], cfg).errors[0], /needs points/))
+test('absolute-point line (x 0) measured at its real place', () => assert.equal(checkBrief(1, [{ type: 'line', x: 0, y: 0, points: [[1600, 1000], [1655, 1000]], z: 56 }], cfg).ok, true))

@@ -29,6 +29,11 @@ export function checkBrief(round, items, cfg) {
   ;(items || []).forEach((s, i) => {
     if (COMMANDS.has(s.type)) return
     const tag = `item ${i} (${s.type})`
+    const nums = ['x', 'y'].concat(s.type === 'line' || s.type === 'arrow' || s.type === 'text' ? [] : ['width', 'height'])
+    const bad = nums.filter((k) => !Number.isFinite(s[k]))
+    if (bad.length) { errors.push(`${tag}: missing or non-numeric ${bad.join(', ')}`); return }
+    if ((s.type === 'line' || s.type === 'arrow') && !(Array.isArray(s.points) && s.points.length >= 2 && s.points.every((p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))))
+      { errors.push(`${tag}: line needs points [[x,y],...] with at least 2 numeric points`); return }
     if (typeof s.z !== 'number') errors.push(`${tag}: missing numeric z (layer)`)
     const b = bbox(s)
     if (b[0] < fx || b[1] < fy || b[0] + b[2] > fx + fw || b[1] + b[3] > fy + fh)
