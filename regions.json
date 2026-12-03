@@ -1,0 +1,10 @@
+{
+ "frame": [1400, 0, 900, 1050],
+ "maxCover": 0.04,
+ "regions": [
+  {"name": "woman", "box": [1552, 456, 208, 550], "z": 70},
+  {"name": "lamp", "box": [1440, 550, 60, 460], "z": 65},
+  {"name": "tower", "box": [1850, 145, 300, 625], "z": 30}
+ ],
+ "layers": {"sky": 10, "far": 20, "tower": 30, "trees": 40, "river": 45, "balustrade": 50, "ground": 55, "props": 60, "lamp": 65, "woman": 70, "front": 80}
+}
