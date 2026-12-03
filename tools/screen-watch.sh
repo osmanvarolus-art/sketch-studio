@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Read-only screen watcher: every N s, screenshot ONLY the browser window whose title contains $TITLE
-# (default "Sketch to Build v2"), and only when it is on screen (its workspace is active on its monitor).
+# (default "Sketch Studio"), and only when it is on screen (its workspace is active on its monitor).
 # Never touches input, focus or clipboard. Usage: TITLE=... tools/screen-watch.sh [interval_s] [count]
-cd "$(dirname "$0")/.."; iv=${1:-5}; n=${2:-0}; i=0; T=${TITLE:-Sketch to Build v2}
+cd "$(dirname "$0")/../canvases/${CANVAS:-paris}"; iv=${1:-5}; n=${2:-0}; i=0; T=${TITLE:-Sketch Studio}
 while :; do
   geo=$(hyprctl clients -j | python3 -c '
 import json,subprocess,sys

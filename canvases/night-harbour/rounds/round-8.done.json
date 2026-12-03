@@ -1,0 +1,119 @@
+{
+ "round": 8,
+ "ids": [
+  "MVwSrHtqkHoXHc0WObkpx",
+  "rHsUW0HJzhklpKz18Tr08",
+  "kploo1iTXy_1Nh3pVGQ5w",
+  "T9BWm_3GuMBAb40E1w3Tw",
+  "jAcwgZuWsSdHfmnvWbCUQ",
+  "oRtntMBpxLZdAG0hTOKgY",
+  "x1oow9tB-Fu6xw730BsyK",
+  "PfNKa0V_p8tcuF_xNWfhp",
+  "1o_3ivADNu10dTz-Rmlw2",
+  "4014h9oh7Wrch2C0vaQjT",
+  "gZPq3jJG_AYPWcdAn6srl",
+  "-IpIMjKwglSomzO5FRA4G",
+  "gBQlNumUOQcUe88k0ViYv",
+  "j9z-06kcKx3lhVJpWmGJ0"
+ ],
+ "count": 14,
+ "drawn": [
+  [
+   1938,
+   690,
+   22,
+   36
+  ],
+  [
+   1953,
+   686,
+   9,
+   9
+  ],
+  [
+   1906,
+   694,
+   36,
+   32
+  ],
+  [
+   1902,
+   700,
+   14,
+   22
+  ],
+  [
+   1892,
+   674,
+   26,
+   22
+  ],
+  [
+   1882,
+   686,
+   14,
+   10
+  ],
+  [
+   1880,
+   690,
+   4,
+   4
+  ],
+  [
+   1897,
+   681,
+   3,
+   3
+  ],
+  [
+   1899,
+   664,
+   9,
+   15
+  ],
+  [
+   1909,
+   662,
+   9,
+   15
+  ],
+  [
+   1910,
+   720,
+   0,
+   8
+  ],
+  [
+   1918,
+   721,
+   0,
+   7
+  ],
+  [
+   1908,
+   692,
+   26,
+   6
+  ],
+  [
+   1904,
+   724,
+   52,
+   8
+  ]
+ ],
+ "intended": 14,
+ "viewport": {
+  "x": 850.0765165069613,
+  "y": -84.2603814461728,
+  "w": 2000,
+  "h": 1220,
+  "zoom": 0.8,
+  "screenW": 1600,
+  "screenH": 976
+ },
+ "drift": [],
+ "verified": true,
+ "at": "2026-12-03T10:17:09.280Z"
+}

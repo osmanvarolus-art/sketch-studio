@@ -1,0 +1,98 @@
+{
+ "round": 10,
+ "ids": [
+  "8GxRddIEebFCNfU-QTpRa",
+  "_hXd2_DHrkpFeYtdk28Xc",
+  "Rk643AxJ6PZSjByOkEFeU",
+  "rddEsFJ0EqqUBXx6rY4pv",
+  "2A8ZdyscWdD0XcwKzrG22",
+  "4sXvzdovV_Fx7D_EV9w0c",
+  "nDBMsVG6Tjw6Dq6zPbBss",
+  "-NANrahJScJRBEbg3LOBl",
+  "wlFoVBketP2iBr6VAg1-e",
+  "n4cu6vuVepv33BXUmdMGF",
+  "esn8QcWs6ua2Z1lZ3NC0U"
+ ],
+ "count": 11,
+ "drawn": [
+  [
+   1400,
+   187,
+   21,
+   206
+  ],
+  [
+   1400,
+   249,
+   21,
+   82
+  ],
+  [
+   1540,
+   630,
+   130,
+   420
+  ],
+  [
+   1790,
+   582,
+   140,
+   42
+  ],
+  [
+   1408,
+   8,
+   884,
+   0
+  ],
+  [
+   2292,
+   8,
+   0,
+   1034
+  ],
+  [
+   1408,
+   1042,
+   884,
+   0
+  ],
+  [
+   1408,
+   8,
+   0,
+   1034
+  ],
+  [
+   2100,
+   1012,
+   184,
+   18
+  ],
+  [
+   1898,
+   681,
+   2,
+   2
+  ],
+  [
+   1617,
+   703,
+   15,
+   3
+  ]
+ ],
+ "intended": 11,
+ "viewport": {
+  "x": 850.0765165069613,
+  "y": -84.2603814461728,
+  "w": 2000,
+  "h": 1220,
+  "zoom": 0.8,
+  "screenW": 1600,
+  "screenH": 976
+ },
+ "drift": [],
+ "verified": true,
+ "at": "2026-12-03T10:19:07.151Z"
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sketch Studio gallery</title>
+<style>
+  :root { --bg: #14151c; --panel: #1e2029; --line: #2e3140; --text: #e9eaf0; --dim: #9a9db0; --accent: #f2b544; --ok: #5bd18b; --bad: #ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  header { display: flex; gap: 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 2; }
+  header h1 { font-size: 16px; margin: 0; letter-spacing: .02em; }
+  header .live { color: var(--dim); font-size: 12px; }
+  header .live b { color: var(--ok); }
+  button, select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  main { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 49px); }
+  nav { border-right: 1px solid var(--line); padding: 8px; overflow-y: auto; }
+  .card { display: flex; gap: 10px; padding: 8px; border-radius: 8px; cursor: pointer; align-items: center; border: 1px solid transparent; }
+  .card:hover { background: var(--panel); }
+  .card.sel { border-color: var(--accent); background: var(--panel); }
+  .card img { width: 56px; height: 64px; object-fit: cover; border-radius: 4px; background: #000; }
+  .card .n { font-weight: 600; }
+  .card .m { color: var(--dim); font-size: 12px; }
+  .flash { animation: flash 2s ease-out; }
+  @keyframes flash { from { background: #3a3220; } to { background: transparent; } }
+  section { padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .bar input[type=range] { flex: 1; min-width: 200px; accent-color: var(--accent); }
+  .stage { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex: 1; }
+  .pane { display: flex; flex-direction: column; gap: 6px; align-items: center; min-width: 0; flex: 1; }
+  .pane img { max-width: 100%; max-height: calc(100vh - 170px); border-radius: 6px; box-shadow: 0 4px 30px #0008; background: #fff; }
+  .cap { color: var(--dim); font-size: 12px; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  .empty { color: var(--dim); padding: 40px; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sketch Studio</h1>
+  <span class="live" id="live">connecting…</span>
+  <span style="flex:1"></span>
+  <button id="cmpBtn" title="Show two pictures side by side">Compare</button>
+  <a id="openLive" target="_blank" style="color:var(--dim);font-size:12px">open live canvas ↗</a>
+</header>
+<main>
+  <nav id="list"></nav>
+  <section>
+    <div class="bar" id="bar"></div>
+    <div class="stage" id="stage"><div class="empty">No canvases yet.</div></div>
+  </section>
+</main>
+<script>
+// Read-only viewer: never draws, never drains the drawing queue. Updates itself when a round lands (server-sent events).
+const S = { list: [], sel: location.hash.slice(1) || null, round: null, compare: new URLSearchParams(location.search).has('compare'), b: new URLSearchParams(location.search).get('with'), bRound: null, follow: true }
+const $ = (id) => document.getElementById(id)
+const img = (c, r) => `/c/${c}/${r == null ? 'frame.png' : `round-${String(r).padStart(2, '0')}.png`}?t=${encodeURIComponent((S.list.find((x) => x.name === c) || {}).last_at)}`
+const rOf = (f) => +f.match(/\d+/)[0]
+const ago = (iso) => { if (!iso) return 'no rounds'; const s = (Date.now() - Date.parse(iso)) / 1000; return s < 90 ? `${Math.round(s)} s ago` : s < 5400 ? `${Math.round(s / 60)} min ago` : new Date(iso).toLocaleString() }
+const thumb = (c) => c.history.length ? `/c/${c.name}/${c.history.at(-1)}?t=${c.last_at}` : `/c/${c.name}/latest.png?t=${c.last_at}`
+
+async function load() {
+  S.list = await (await fetch('/api/canvases')).json()
+  if (!S.sel && S.list.length) S.sel = S.list[0].name
+  if (!S.b && S.list.length) S.b = (S.list.find((c) => c.name !== S.sel) || S.list[0]).name
+  render()
+}
+function render() {
+  $('list').innerHTML = S.list.map((c) => `<div class="card ${c.name === S.sel ? 'sel' : ''}" data-c="${c.name}">
+    <img src="${thumb(c)}" onerror="this.style.visibility='hidden'"><div><div class="n">${c.name}</div>
+    <div class="m">${c.rounds.length} rounds · ${ago(c.last_at)}</div>
+    <div class="m">${c.painter_online ? '<span class="ok">● painting</span>' : 'idle'}${c.last_verified === false ? ' · <span class="bad">last receipt not verified</span>' : ''}</div></div></div>`).join('')
+  for (const el of document.querySelectorAll('.card')) el.onclick = () => { S.sel = el.dataset.c; S.round = null; S.follow = true; location.hash = S.sel; render() }
+  $('cmpBtn').classList.toggle('on', S.compare)
+  const a = S.list.find((c) => c.name === S.sel)
+  if (!a) return
+  $('openLive').href = `/?canvas=${a.name}`
+  const hist = a.history.map(rOf)
+  const pick = (name, val, id) => `<select id="${id}">${S.list.map((c) => `<option ${c.name === val ? 'selected' : ''}>${c.name}</option>`).join('')}</select>`
+  const range = (h, r, id) => h.length ? `<input type="range" id="${id}" min="0" max="${h.length - 1}" value="${r == null ? h.length - 1 : Math.max(0, h.indexOf(r))}">` : ''
+  if (!S.compare) {
+    $('bar').innerHTML = `<b>${a.name}</b> ${range(hist, S.round, 'ra')} <span class="cap" id="ca"></span>`
+    const r = S.round ?? hist.at(-1) ?? null
+    $('stage').innerHTML = `<div class="pane"><img src="${hist.length ? img(a.name, r) : `/c/${a.name}/latest.png?t=${a.last_at}`}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'empty',textContent:'No picture yet'}))"></div>`
+    $('ca').textContent = hist.length ? `round ${r} of ${hist.at(-1)}${S.round == null ? ' (latest, follows live)' : ''}` : 'no round history yet'
+    if ($('ra')) $('ra').oninput = (e) => { const v = hist[+e.target.value]; S.round = v === hist.at(-1) ? null : v; render() }
+  } else {
+    const b = S.list.find((c) => c.name === S.b) || a, hb = b.history.map(rOf)
+    $('bar').innerHTML = `Left ${pick('a', a.name, 'sa')} ${range(hist, S.round, 'ra')} Right ${pick('b', b.name, 'sb')} ${range(hb, S.bRound, 'rb')}`
+    const ra = S.round ?? hist.at(-1) ?? null, rb = S.bRound ?? hb.at(-1) ?? null
+    $('stage').innerHTML = [[a, ra, hist], [b, rb, hb]].map(([c, r, h]) => `<div class="pane"><img src="${h.length ? img(c.name, r) : `/c/${c.name}/latest.png?t=${c.last_at}`}"><div class="cap">${c.name} · round ${r ?? '-'}</div></div>`).join('')
+    $('sa').onchange = (e) => { S.sel = e.target.value; S.round = null; location.hash = S.sel; render() }
+    $('sb').onchange = (e) => { S.b = e.target.value; S.bRound = null; render() }
+    if ($('ra')) $('ra').oninput = (e) => { const v = hist[+e.target.value]; S.round = v === hist.at(-1) ? null : v; render() }
+    if ($('rb')) $('rb').oninput = (e) => { const v = hb[+e.target.value]; S.bRound = v === hb.at(-1) ? null : v; render() }
+  }
+}
+$('cmpBtn').onclick = () => { S.compare = !S.compare; render() }
+window.onhashchange = () => { const h = location.hash.slice(1); if (h && h !== S.sel) { S.sel = h; S.round = null; render() } }
+const es = new EventSource('/api/gallery-events')
+es.onopen = () => { $('live').innerHTML = '<b>●</b> live: updates when a round lands' }
+es.onerror = () => { $('live').textContent = 'reconnecting…' }
+es.onmessage = async (m) => {
+  const ev = JSON.parse(m.data); if (!ev.canvas) return
+  await load()
+  const el = document.querySelector(`.card[data-c="${ev.canvas}"]`); if (el) el.classList.add('flash')
+  if (ev.round != null) document.title = `● ${ev.canvas} round ${ev.round} ready · Sketch Studio`
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) document.title = 'Sketch Studio gallery' })
+setInterval(() => { if (!document.hidden) render() }, 30000) // refresh the "x min ago" labels
+load()
+</script>
+</body>
+</html>

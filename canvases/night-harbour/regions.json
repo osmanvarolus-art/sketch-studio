@@ -1,0 +1,10 @@
+{
+ "frame": [1400, 0, 900, 1050],
+ "maxCover": 0.04,
+ "regions": [
+  {"name": "lighthouse", "box": [2020, 200, 100, 520], "z": 60},
+  {"name": "boat", "box": [1500, 690, 240, 170], "z": 65},
+  {"name": "fox", "box": [1880, 650, 80, 70], "z": 62}
+ ],
+ "layers": {"sky": 10, "moon": 12, "far": 20, "sea": 25, "beam": 30, "waves": 45, "cliff": 40, "lighthouse": 60, "fox": 62, "boat": 65, "front": 80}
+}

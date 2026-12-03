@@ -1,0 +1,77 @@
+{
+ "round": 2,
+ "ids": [
+  "JgTlWqoTSFaqbqbNKg7eg",
+  "h8ZKIkGiaEvXfXwys_T2e",
+  "nd6I4eTA6d4AxAsZsXGXe",
+  "tzxpTZ4rxvB9jpdfl6Tio",
+  "E4x3Dw86PMpj4pXa3h_4O",
+  "XlVSC7wMu6HOqOaBRTVJ4",
+  "tgFzC9JCl9edMEvVp8FSq",
+  "K53D8uunNbugK_xO8Rtg8"
+ ],
+ "count": 8,
+ "drawn": [
+  [
+   1400,
+   620,
+   900,
+   140
+  ],
+  [
+   1400,
+   760,
+   900,
+   150
+  ],
+  [
+   1400,
+   910,
+   900,
+   140
+  ],
+  [
+   1400,
+   618,
+   900,
+   4
+  ],
+  [
+   1400,
+   588,
+   160,
+   33
+  ],
+  [
+   1600,
+   600,
+   120,
+   21
+  ],
+  [
+   1760,
+   610,
+   50,
+   11
+  ],
+  [
+   1400,
+   585,
+   450,
+   36
+  ]
+ ],
+ "intended": 8,
+ "viewport": {
+  "x": 850,
+  "y": -85,
+  "w": 2000,
+  "h": 1220,
+  "zoom": 0.8,
+  "screenW": 1600,
+  "screenH": 976
+ },
+ "drift": [],
+ "verified": true,
+ "at": "2026-12-03T10:10:01.682Z"
+}

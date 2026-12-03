@@ -1,0 +1,9 @@
+{
+  "name": "sketch-studio",
+  "version": "0.1.0",
+  "description": "Director + Painter agents paint pictures on a checked Excalidraw canvas in the background; one gallery page with round history, side-by-side compare and a voice ping after each round.",
+  "author": { "name": "Osman Varol" },
+  "license": "MIT",
+  "keywords": ["excalidraw", "agents", "drawing", "director-painter", "gallery"],
+  "skills": ["./skills/"]
+}

@@ -1,2 +1,4 @@
 node_modules
 captures
+canvases-archive
+canvases/*/scene-data.json.tmp

@@ -1,0 +1,6 @@
+{
+  "name": "sketch-studio",
+  "owner": { "name": "Osman Varol" },
+  "metadata": { "description": "Sketch Studio: agents paint, the owner watches one gallery." },
+  "plugins": [ { "name": "sketch-studio", "source": "./", "description": "Director + Painter drawing loop with a pre-draw gate, gallery and voice ping.", "version": "0.1.0" } ]
+}

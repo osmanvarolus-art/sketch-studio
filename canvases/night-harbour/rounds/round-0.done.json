@@ -1,0 +1,28 @@
+{
+ "round": 0,
+ "ids": [
+  "o4JWMizROowaQAidBom8Q"
+ ],
+ "count": 1,
+ "drawn": [
+  [
+   1400,
+   0,
+   900,
+   1050
+  ]
+ ],
+ "intended": 1,
+ "viewport": {
+  "x": 850,
+  "y": -85,
+  "w": 2000,
+  "h": 1220,
+  "zoom": 0.8,
+  "screenW": 1600,
+  "screenH": 976
+ },
+ "drift": [],
+ "verified": true,
+ "at": "2026-12-03T10:07:25.867Z"
+}

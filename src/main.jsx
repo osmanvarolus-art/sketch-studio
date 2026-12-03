@@ -6,19 +6,36 @@ import '@excalidraw/excalidraw/index.css'
 import { captureScene } from './capture.js'
 import { sendCapture } from './handoff.js'
 
-const KEY = 'sketch-to-build-v2-scene'
-function loadSaved() {
+// One port, many canvases: ?canvas=<name>. Only the page opened with ?painter=1 draws; every other page is view-only.
+const params = new URLSearchParams(location.search)
+const CANVAS = params.get('canvas') || 'paris'
+const PAINTER = params.get('painter') === '1'
+const LEGACY = params.get('import') || (CANVAS === 'paris' ? 'sketch-to-build-v2-scene' : null)
+const q = (p) => p + (p.includes('?') ? '&' : '?') + 'canvas=' + encodeURIComponent(CANVAS)
+
+// Scene lives on the server (scene-data.json per canvas). A legacy browser-only scene is uploaded once.
+async function loadScene() {
   try {
-    const d = JSON.parse(localStorage.getItem(KEY) || 'null')
-    if (d) return { elements: d.elements, files: d.files, scrollToContent: true }
-  } catch (e) { /* no saved scene */ }
+    const d = await (await fetch(q('/api/scene-data'))).json()
+    if (d && d.elements) return d
+  } catch (e) { /* server restarting */ }
+  try {
+    const old = LEGACY && JSON.parse(localStorage.getItem(LEGACY) || 'null')
+    if (old && old.elements && old.elements.length) {
+      await fetch(q('/api/scene-data'), { method: 'POST', body: JSON.stringify({ elements: old.elements, files: old.files || {}, frame: null, imported_from: LEGACY }) })
+      return old
+    }
+  } catch (e) { /* no legacy scene */ }
   return null
 }
+const initial = loadScene().then((d) => (d ? { elements: d.elements, files: d.files, scrollToContent: true, _frame: d.frame } : null))
 let saveTimer
+const frameRef = { current: null }
 function saveScene(elements, appState, files) {
+  if (!PAINTER) return
   clearTimeout(saveTimer)
   saveTimer = setTimeout(() => {
-    try { localStorage.setItem(KEY, JSON.stringify({ elements: elements.filter((e) => !e.isDeleted), files })) } catch (e) { /* quota */ }
+    fetch(q('/api/scene-data'), { method: 'POST', body: JSON.stringify({ elements: elements.filter((e) => !e.isDeleted), files, frame: frameRef.current }) })
   }, 800)
 }
 
@@ -56,8 +73,8 @@ async function pngOf(elements, appState, files, crop) {
 
 function App() {
   const api = useRef(null)
-  const frame = useRef(null)
-  const [status, setStatus] = useState('v2: layered agent drawing with a pre-draw gate.')
+  const frame = frameRef
+  const [status, setStatus] = useState(`${CANVAS}: ${PAINTER ? 'PAINTER page (draws)' : 'view-only (updates live)'}`)
 
   // What the owner's screen shows, in scene coordinates.
   const viewport = () => {
@@ -69,12 +86,13 @@ function App() {
     const a = api.current
     if (!a) return
     const els = a.getSceneElements(), st = a.getAppState(), files = a.getFiles()
-    const { file, n } = await sendCapture(await captureScene(els, st, files))
+    const { file, n } = await sendCapture(await captureScene(els, st, files), q('/api/capture'))
     const vp = viewport()
-    fetch('/api/viewport', { method: 'POST', body: JSON.stringify(vp) })
-    fetch('/api/view-capture', { method: 'POST', body: await pngOf(els, st, files, vp) })
-    const sum = els.filter((e) => !e.isDeleted).map((e) => ({ id: e.id, type: e.type, x: Math.round(e.x), y: Math.round(e.y), w: Math.round(e.width), h: Math.round(e.height), z: zOf(e), round: e.customData?.round ?? null, part: e.customData?.part ?? null, text: e.text || undefined }))
-    fetch('/api/scene', { method: 'POST', body: JSON.stringify(sum) })
+    fetch(q('/api/viewport'), { method: 'POST', body: JSON.stringify(vp) })
+    fetch(q('/api/view-capture'), { method: 'POST', body: await pngOf(els, st, files, vp) })
+    if (frame.current) await fetch(q('/api/frame-capture'), { method: 'POST', body: await pngOf(els, st, files, frame.current) })
+    const sum = els.filter((e) => !e.isDeleted).map((e) => ({ id: e.id, type: e.type, ...(([a, b, c, d]) => ({ x: Math.round(a), y: Math.round(b), w: Math.round(c - a), h: Math.round(d - b) }))(getCommonBounds([e])), z: zOf(e), round: e.customData?.round ?? null, part: e.customData?.part ?? null, text: e.text || undefined }))
+    fetch(q('/api/scene'), { method: 'POST', body: JSON.stringify(sum) })
     setStatus(`Capture ${n} saved`)
   }, [])
 
@@ -88,12 +106,12 @@ function App() {
   const pull = useCallback(async () => {
     const a = api.current
     if (!a) return
-    const batches = await (await fetch('/api/draw/next')).json()
+    const batches = await (await fetch(q('/api/draw/next'))).json()
     for (const { round, preview, items } of batches) {
       const shapes = items.filter((it) => !['view', 'lock', 'move', 'undo-round', 'preview'].includes(it.type))
       let els = a.getSceneElements()
       for (const it of items) {
-        if (it.type === 'view') frame.current = it
+        if (it.type === 'view') frame.current = { x: it.x, y: it.y, w: it.w, h: it.h }
         if (it.type === 'undo-round') els = els.filter((e) => e.customData?.round !== it.round)
         if (it.type === 'move') els = els.map((e) => (e.id === it.id ? bump(e, { x: it.x, y: it.y }) : e))
       }
@@ -101,7 +119,7 @@ function App() {
       const next = byLayer([...els, ...made])
       if (preview) {
         const blob = await pngOf(next, a.getAppState(), a.getFiles(), frame.current)
-        await fetch('/api/preview-capture', { method: 'POST', body: blob })
+        await fetch(q('/api/preview-capture'), { method: 'POST', body: blob })
         setStatus(`Preview of round ${round} ready (${made.length} shapes, not drawn)`)
         continue
       }
@@ -109,19 +127,29 @@ function App() {
       fit(a)
       await new Promise((ok) => setTimeout(ok, 300))
       await captureAll()
-      await fetch('/api/applied', { method: 'POST', body: JSON.stringify({ round, ids: made.map((e) => e.id), count: made.length, drawn: made.map((e) => { const [a, b, c, d] = getCommonBounds([e]); return [Math.round(a), Math.round(b), Math.round(c - a), Math.round(d - b)] }), intended: shapes.length, viewport: viewport() }) })
+      await fetch(q('/api/applied'), { method: 'POST', body: JSON.stringify({ round, ids: made.map((e) => e.id), count: made.length, drawn: made.map((e) => { const [a, b, c, d] = getCommonBounds([e]); return [Math.round(a), Math.round(b), Math.round(c - a), Math.round(d - b)] }), intended: shapes.length, viewport: viewport() }) })
       setStatus(`Round ${round}: ${made.length} shapes drawn`)
     }
   }, [captureAll])
 
-  // Push, not poll: an EventSource is not throttled like timers in a background tab. Slow poll only as a fallback.
+  // Painter: push, not poll (an EventSource is not throttled like timers in a background tab). Viewer: reload on "updated".
   useEffect(() => {
-    let busy = false
-    const run = async () => { if (busy) return; busy = true; try { await pull() } catch (e) { /* server restarting */ } busy = false }
-    const es = new EventSource('/api/events')
-    es.onmessage = (m) => { if (m.data === 'draw') run() }
-    const t = setInterval(run, 5000)
-    return () => { es.close(); clearInterval(t) }
+    if (PAINTER) {
+      let busy = false
+      const run = async () => { if (busy) return; busy = true; try { await pull() } catch (e) { /* server restarting */ } busy = false }
+      const es = new EventSource(q('/api/events'))
+      es.onmessage = (m) => { if (m.data === 'draw') run() }
+      const t = setInterval(run, 5000)
+      return () => { es.close(); clearInterval(t) }
+    }
+    const es = new EventSource('/api/gallery-events')
+    es.onmessage = async (m) => {
+      const ev = JSON.parse(m.data)
+      if (ev.canvas !== CANVAS || !api.current) return
+      const d = await (await fetch(q('/api/scene-data'))).json()
+      if (d && d.elements) { frame.current = d.frame; api.current.updateScene({ elements: d.elements }); fit(api.current) }
+    }
+    return () => es.close()
   }, [pull])
 
   useEffect(() => {
@@ -140,7 +168,7 @@ function App() {
         <button onClick={captureAll}>Capture (Enter)</button>
         <span>{status}</span>
       </div>
-      <div style={{ flex: 1 }}><Excalidraw excalidrawAPI={(x) => (api.current = x)} initialData={loadSaved()} onChange={saveScene} /></div>
+      <div style={{ flex: 1 }}><Excalidraw excalidrawAPI={(x) => (api.current = x)} initialData={initial.then((d) => { if (d) frame.current = d._frame || null; return d })} onChange={saveScene} /></div>
     </div>
   )
 }
