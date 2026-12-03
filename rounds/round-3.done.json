@@ -1,0 +1,49 @@
+{
+ "round": 3,
+ "ids": [
+  "IcHfwU4OVk5O9oMCvq8Hj",
+  "7q_y9qrSAr_CUVhFuN2qN",
+  "Ip74FXyDV4_b5F64jdk4y",
+  "pIjjSdhfw_qmxT9d5lgAv"
+ ],
+ "count": 4,
+ "drawn": [
+  [
+   1400,
+   650,
+   900,
+   70
+  ],
+  [
+   1840,
+   560,
+   320,
+   160
+  ],
+  [
+   1935,
+   140,
+   130,
+   330
+  ],
+  [
+   1400,
+   0,
+   900,
+   60
+  ]
+ ],
+ "intended": 4,
+ "viewport": {
+  "x": 129.84754194790116,
+  "y": -101.25,
+  "w": 3440,
+  "h": 1252.5,
+  "zoom": 0.8,
+  "screenW": 2752,
+  "screenH": 1002
+ },
+ "drift": [],
+ "verified": true,
+ "at": "2026-12-03T09:52:04.618Z"
+}

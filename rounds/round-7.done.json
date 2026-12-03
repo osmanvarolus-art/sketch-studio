@@ -1,0 +1,168 @@
+{
+ "round": 7,
+ "ids": [
+  "XgLEp-zv0H8zqtRe9DZib",
+  "KQ8wzOwMlENm8Q6WTwC1O",
+  "hWRIZCF_dm31zGliRYVwI",
+  "8db6mIUpFgAi7E1YW0xaj",
+  "L_jGdpY9RnhNxHrYk_a_2",
+  "PNe50f5E_MFGoMqKcJTXw",
+  "OCKlwR558QR5UQ36qSKNq",
+  "sm1bYHGHrLsmTwd2A4LR7",
+  "K_IqVGnla6kw3t7FfIWR5",
+  "udxAm2bixItLP4xHoaOxO",
+  "fkj8P2Ar1_RGAG27S357x",
+  "DGXwJLgcdHbyv9ci_R8yM",
+  "GGZlfqvpRh-_StgYkfTKM",
+  "kd1nN7m3cxn5aDn6GE5K6",
+  "y6JwYu7vdChFomGVEseFL",
+  "tGES3u0oyb80ysC1gxe6e",
+  "g0ZXVS7djgq_RgYLOtK9b",
+  "hv5tRj5f3jpXfi_MjGyu9",
+  "WuKQmqVP9Jq6Xnnjhi0Tq",
+  "y9jnOYOOWntkEFRNyApvf",
+  "d0PhOC7syZicA6A5J_pRy"
+ ],
+ "count": 21,
+ "drawn": [
+  [
+   2000,
+   902,
+   120,
+   26
+  ],
+  [
+   2056,
+   925,
+   8,
+   70
+  ],
+  [
+   2030,
+   990,
+   60,
+   10
+  ],
+  [
+   1940,
+   1000,
+   150,
+   20
+  ],
+  [
+   2031,
+   901,
+   18,
+   10
+  ],
+  [
+   2026,
+   908,
+   28,
+   6
+  ],
+  [
+   2070,
+   898,
+   34,
+   10
+  ],
+  [
+   2140,
+   943,
+   60,
+   14
+  ],
+  [
+   2148,
+   884,
+   52,
+   64
+  ],
+  [
+   2142,
+   955,
+   6,
+   50
+  ],
+  [
+   2195,
+   955,
+   5,
+   50
+  ],
+  [
+   1680,
+   1000,
+   40,
+   12
+  ],
+  [
+   1697,
+   1001,
+   10,
+   5
+  ],
+  [
+   1717,
+   992,
+   14,
+   12
+  ],
+  [
+   1687,
+   1020,
+   6,
+   4
+  ],
+  [
+   1830,
+   790,
+   14,
+   8
+  ],
+  [
+   1843,
+   780,
+   34,
+   20
+  ],
+  [
+   1872,
+   770,
+   13,
+   13
+  ],
+  [
+   1884,
+   776,
+   8,
+   4
+  ],
+  [
+   1878,
+   773,
+   3,
+   3
+  ],
+  [
+   1864,
+   780,
+   8,
+   6
+  ]
+ ],
+ "intended": 21,
+ "viewport": {
+  "x": 129.84754194790116,
+  "y": -101.25,
+  "w": 3440,
+  "h": 1252.5,
+  "zoom": 0.8,
+  "screenW": 2752,
+  "screenH": 1002
+ },
+ "drift": [],
+ "verified": true,
+ "at": "2026-12-03T09:56:11.529Z"
+}
