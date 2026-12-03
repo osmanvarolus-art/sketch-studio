@@ -1,0 +1,57 @@
+{
+ "canvas": "beach-day",
+ "round": 10,
+ "ids": [
+  "kDiUEMoupBVurmYuI4Va1",
+  "D0-djmpzWH147u04-YRHq",
+  "buBxR2BIPqgcnhjTtMQku",
+  "GKE2mZIRLf9YjC5YsWyXj",
+  "BIQRPhYw1AiXCBo2bf6hI"
+ ],
+ "count": 5,
+ "drawn": [
+  [
+   1430,
+   790,
+   330,
+   16
+  ],
+  [
+   1720,
+   902,
+   330,
+   16
+  ],
+  [
+   1960,
+   758,
+   330,
+   16
+  ],
+  [
+   1700,
+   640,
+   600,
+   260
+  ],
+  [
+   2040,
+   1015,
+   195,
+   20
+  ]
+ ],
+ "intended": 5,
+ "viewport": {
+  "x": 850,
+  "y": -85,
+  "w": 2000,
+  "h": 1220,
+  "zoom": 0.8,
+  "screenW": 1600,
+  "screenH": 976
+ },
+ "drift": [],
+ "verified": true,
+ "at": "2026-12-03T11:19:45.831Z"
+}

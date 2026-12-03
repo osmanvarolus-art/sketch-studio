@@ -1,0 +1,334 @@
+[
+{
+"type": "ellipse",
+"x": 1462,
+"y": 730,
+"width": 54,
+"height": 42,
+"backgroundColor": "#2b1a12",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "ellipse",
+"x": 1428,
+"y": 750,
+"width": 66,
+"height": 20,
+"backgroundColor": "#2b1a12",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "ellipse",
+"x": 1436,
+"y": 760,
+"width": 50,
+"height": 12,
+"backgroundColor": "#2b1a12",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "ellipse",
+"x": 1480,
+"y": 734,
+"width": 40,
+"height": 36,
+"backgroundColor": "#e0ac85",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "rectangle",
+"x": 1514,
+"y": 744,
+"width": 12,
+"height": 14,
+"backgroundColor": "#e0ac85",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "ellipse",
+"x": 1520,
+"y": 736,
+"width": 92,
+"height": 30,
+"backgroundColor": "#e0ac85",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "ellipse",
+"x": 1596,
+"y": 738,
+"width": 52,
+"height": 30,
+"backgroundColor": "#e0ac85",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "line",
+"x": 1640,
+"y": 752,
+"points": [
+[
+0,
+0
+],
+[
+102,
+6
+]
+],
+"strokeColor": "#e0ac85",
+"strokeWidth": 16,
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "line",
+"x": 1640,
+"y": 748,
+"points": [
+[
+0,
+0
+],
+[
+54,
+-30
+],
+[
+100,
+4
+]
+],
+"strokeColor": "#e0ac85",
+"strokeWidth": 15,
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "line",
+"x": 1544,
+"y": 750,
+"points": [
+[
+0,
+0
+],
+[
+40,
+14
+],
+[
+76,
+10
+]
+],
+"strokeColor": "#e0ac85",
+"strokeWidth": 10,
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "ellipse",
+"x": 1536,
+"y": 728,
+"width": 22,
+"height": 14,
+"backgroundColor": "#c92a2a",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "ellipse",
+"x": 1558,
+"y": 728,
+"width": 22,
+"height": 14,
+"backgroundColor": "#c92a2a",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "line",
+"x": 1540,
+"y": 734,
+"points": [
+[
+0,
+0
+],
+[
+36,
+0
+]
+],
+"strokeColor": "#c92a2a",
+"strokeWidth": 2,
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "line",
+"x": 1604,
+"y": 740,
+"points": [
+[
+0,
+0
+],
+[
+36,
+0
+],
+[
+26,
+18
+],
+[
+10,
+18
+],
+[
+0,
+0
+]
+],
+"strokeColor": "#c92a2a",
+"backgroundColor": "#c92a2a",
+"fillStyle": "solid",
+"strokeWidth": 1,
+"roughness": 0,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "ellipse",
+"x": 1492,
+"y": 746,
+"width": 6,
+"height": 3,
+"backgroundColor": "#5c3a21",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "line",
+"x": 1500,
+"y": 760,
+"points": [
+[
+0,
+0
+],
+[
+8,
+1
+]
+],
+"strokeColor": "#c2255c",
+"strokeWidth": 2,
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "rectangle",
+"x": 1484,
+"y": 752,
+"width": 24,
+"height": 7,
+"backgroundColor": "#212529",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "ellipse",
+"x": 1520,
+"y": 726,
+"width": 6,
+"height": 4,
+"backgroundColor": "#f59f00",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 60,
+"part": "woman-a"
+},
+{
+"type": "view",
+"x": 1390,
+"y": -10,
+"w": 920,
+"h": 1070
+}
+]

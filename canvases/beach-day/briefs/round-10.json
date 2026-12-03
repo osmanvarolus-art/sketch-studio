@@ -1,0 +1,87 @@
+[
+{
+"type": "move",
+"id": "bmsFhB37ioH_0QwOx7P5V",
+"x": 1483,
+"y": 741
+},
+{
+"type": "move",
+"id": "dDsZ83ONtWtyuVeJ5QY8o",
+"x": 1503,
+"y": 759
+},
+{
+"type": "ellipse",
+"x": 1430,
+"y": 790,
+"width": 330,
+"height": 16,
+"backgroundColor": "#c9a46a",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 60,
+"z": 42
+},
+{
+"type": "ellipse",
+"x": 1720,
+"y": 902,
+"width": 330,
+"height": 16,
+"backgroundColor": "#c9a46a",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 60,
+"z": 42
+},
+{
+"type": "ellipse",
+"x": 1960,
+"y": 758,
+"width": 330,
+"height": 16,
+"backgroundColor": "#c9a46a",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 60,
+"z": 42
+},
+{
+"type": "ellipse",
+"x": 1700,
+"y": 640,
+"width": 600,
+"height": 260,
+"backgroundColor": "#fff3bf",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 25,
+"z": 33
+},
+{
+"type": "text",
+"x": 2040,
+"y": 1015,
+"text": "Beach Day - P&D 2026",
+"fontSize": 16,
+"fontFamily": 1,
+"strokeColor": "#7f5539",
+"z": 90
+},
+{
+"type": "view",
+"x": 1390,
+"y": -10,
+"w": 920,
+"h": 1070
+}
+]

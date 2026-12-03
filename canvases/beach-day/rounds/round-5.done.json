@@ -1,0 +1,148 @@
+{
+ "canvas": "beach-day",
+ "round": 5,
+ "ids": [
+  "z5-gSRC8wfG9L1b_GA-rp",
+  "u4cGPccgWWX5TBs0yPIby",
+  "YqXjPsHpwJrJ209ZDZubz",
+  "buwwyjjn027LMgjmPJrAU",
+  "AQC1X61SPVzWDY4GKm9TK",
+  "lFO1XKYPlToG2MczAxWpA",
+  "ZsaLKIW2a-dSr2_Zv9WlJ",
+  "3b6xuDu5SaiWPO_I042X3",
+  "Mv56OxhUsdaPWwTfwYQhK",
+  "Ba67xPx2Etsj_xMUQSGnT",
+  "NsusYUnyHhr8KVsv_8Ib-",
+  "oZ1dBc2564gf4DyGrrQXZ",
+  "KvkfGRpSnyAQZVS1iDtYh",
+  "GcoGxM0tP6HUyoXZ3NwT-",
+  "V0JhqAbL7y5NTIx-Ffq-k",
+  "Ey_i0Mk-pNFBlSrIlOhdN",
+  "bmsFhB37ioH_0QwOx7P5V",
+  "dDsZ83ONtWtyuVeJ5QY8o"
+ ],
+ "count": 18,
+ "drawn": [
+  [
+   1462,
+   730,
+   54,
+   42
+  ],
+  [
+   1428,
+   750,
+   66,
+   20
+  ],
+  [
+   1436,
+   760,
+   50,
+   12
+  ],
+  [
+   1480,
+   734,
+   40,
+   36
+  ],
+  [
+   1514,
+   744,
+   12,
+   14
+  ],
+  [
+   1520,
+   736,
+   92,
+   30
+  ],
+  [
+   1596,
+   738,
+   52,
+   30
+  ],
+  [
+   1640,
+   752,
+   102,
+   6
+  ],
+  [
+   1640,
+   718,
+   100,
+   34
+  ],
+  [
+   1544,
+   750,
+   76,
+   14
+  ],
+  [
+   1536,
+   728,
+   22,
+   14
+  ],
+  [
+   1558,
+   728,
+   22,
+   14
+  ],
+  [
+   1540,
+   734,
+   36,
+   0
+  ],
+  [
+   1604,
+   740,
+   36,
+   18
+  ],
+  [
+   1492,
+   746,
+   6,
+   3
+  ],
+  [
+   1500,
+   760,
+   8,
+   1
+  ],
+  [
+   1484,
+   752,
+   24,
+   7
+  ],
+  [
+   1520,
+   726,
+   6,
+   4
+  ]
+ ],
+ "intended": 18,
+ "viewport": {
+  "x": 850,
+  "y": -85,
+  "w": 2000,
+  "h": 1220,
+  "zoom": 0.8,
+  "screenW": 1600,
+  "screenH": 976
+ },
+ "drift": [],
+ "verified": true,
+ "at": "2026-12-03T11:18:30.831Z"
+}

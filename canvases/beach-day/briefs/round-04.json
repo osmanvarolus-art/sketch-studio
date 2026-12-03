@@ -1,0 +1,461 @@
+[
+{
+"type": "rectangle",
+"x": 1430,
+"y": 760,
+"width": 330,
+"height": 34,
+"backgroundColor": "#e03131",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1430,
+"y": 760,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1485,
+"y": 760,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1540,
+"y": 760,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1595,
+"y": 760,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1650,
+"y": 760,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1705,
+"y": 760,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1720,
+"y": 872,
+"width": 330,
+"height": 34,
+"backgroundColor": "#7048e8",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1720,
+"y": 872,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffd43b",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1775,
+"y": 872,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffd43b",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1830,
+"y": 872,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffd43b",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1885,
+"y": 872,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffd43b",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1940,
+"y": 872,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffd43b",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1995,
+"y": 872,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffd43b",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1960,
+"y": 728,
+"width": 330,
+"height": 34,
+"backgroundColor": "#0ca678",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 1960,
+"y": 728,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 2015,
+"y": 728,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 2070,
+"y": 728,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 2125,
+"y": 728,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 2180,
+"y": 728,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "rectangle",
+"x": 2235,
+"y": 728,
+"width": 27,
+"height": 34,
+"backgroundColor": "#ffffff",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 40
+},
+{
+"type": "ellipse",
+"x": 1880,
+"y": 705,
+"width": 220,
+"height": 30,
+"backgroundColor": "#d9b77a",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 70,
+"z": 42
+},
+{
+"type": "line",
+"x": 1985,
+"y": 540,
+"points": [
+[
+0,
+0
+],
+[
+0,
+180
+]
+],
+"strokeColor": "#868e96",
+"strokeWidth": 5,
+"roughness": 0,
+"opacity": 100,
+"z": 70
+},
+{
+"type": "line",
+"x": 1985,
+"y": 540,
+"points": [
+[
+0,
+0
+],
+[
+-110,
+50
+],
+[
+-66,
+50
+],
+[
+0,
+0
+]
+],
+"strokeColor": "#ff6b6b",
+"backgroundColor": "#ff6b6b",
+"fillStyle": "solid",
+"strokeWidth": 1,
+"roughness": 0,
+"z": 70
+},
+{
+"type": "line",
+"x": 1985,
+"y": 540,
+"points": [
+[
+0,
+0
+],
+[
+-66,
+50
+],
+[
+-22,
+50
+],
+[
+0,
+0
+]
+],
+"strokeColor": "#ffffff",
+"backgroundColor": "#ffffff",
+"fillStyle": "solid",
+"strokeWidth": 1,
+"roughness": 0,
+"z": 70
+},
+{
+"type": "line",
+"x": 1985,
+"y": 540,
+"points": [
+[
+0,
+0
+],
+[
+-22,
+50
+],
+[
+22,
+50
+],
+[
+0,
+0
+]
+],
+"strokeColor": "#ff6b6b",
+"backgroundColor": "#ff6b6b",
+"fillStyle": "solid",
+"strokeWidth": 1,
+"roughness": 0,
+"z": 70
+},
+{
+"type": "line",
+"x": 1985,
+"y": 540,
+"points": [
+[
+0,
+0
+],
+[
+22,
+50
+],
+[
+66,
+50
+],
+[
+0,
+0
+]
+],
+"strokeColor": "#ffffff",
+"backgroundColor": "#ffffff",
+"fillStyle": "solid",
+"strokeWidth": 1,
+"roughness": 0,
+"z": 70
+},
+{
+"type": "line",
+"x": 1985,
+"y": 540,
+"points": [
+[
+0,
+0
+],
+[
+66,
+50
+],
+[
+110,
+50
+],
+[
+0,
+0
+]
+],
+"strokeColor": "#ff6b6b",
+"backgroundColor": "#ff6b6b",
+"fillStyle": "solid",
+"strokeWidth": 1,
+"roughness": 0,
+"z": 70
+},
+{
+"type": "view",
+"x": 1390,
+"y": -10,
+"w": 920,
+"h": 1070
+}
+]

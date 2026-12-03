@@ -1,0 +1,375 @@
+[
+{
+"type": "ellipse",
+"x": 1754,
+"y": 832,
+"width": 62,
+"height": 54,
+"backgroundColor": "#1a1110",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "ellipse",
+"x": 1752,
+"y": 830,
+"width": 18,
+"height": 18,
+"backgroundColor": "#1a1110",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "ellipse",
+"x": 1765,
+"y": 834,
+"width": 18,
+"height": 18,
+"backgroundColor": "#1a1110",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "ellipse",
+"x": 1778,
+"y": 830,
+"width": 18,
+"height": 18,
+"backgroundColor": "#1a1110",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "ellipse",
+"x": 1791,
+"y": 834,
+"width": 18,
+"height": 18,
+"backgroundColor": "#1a1110",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "ellipse",
+"x": 1804,
+"y": 830,
+"width": 18,
+"height": 18,
+"backgroundColor": "#1a1110",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "ellipse",
+"x": 1770,
+"y": 846,
+"width": 40,
+"height": 36,
+"backgroundColor": "#6b3e26",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "rectangle",
+"x": 1804,
+"y": 856,
+"width": 12,
+"height": 14,
+"backgroundColor": "#6b3e26",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "ellipse",
+"x": 1810,
+"y": 848,
+"width": 92,
+"height": 30,
+"backgroundColor": "#6b3e26",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "ellipse",
+"x": 1886,
+"y": 850,
+"width": 52,
+"height": 30,
+"backgroundColor": "#6b3e26",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "line",
+"x": 1930,
+"y": 864,
+"points": [
+[
+0,
+0
+],
+[
+102,
+6
+]
+],
+"strokeColor": "#6b3e26",
+"strokeWidth": 16,
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "line",
+"x": 1930,
+"y": 860,
+"points": [
+[
+0,
+0
+],
+[
+54,
+-30
+],
+[
+100,
+4
+]
+],
+"strokeColor": "#6b3e26",
+"strokeWidth": 15,
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "line",
+"x": 1834,
+"y": 862,
+"points": [
+[
+0,
+0
+],
+[
+40,
+14
+],
+[
+76,
+10
+]
+],
+"strokeColor": "#6b3e26",
+"strokeWidth": 10,
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "ellipse",
+"x": 1826,
+"y": 840,
+"width": 22,
+"height": 14,
+"backgroundColor": "#fab005",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "ellipse",
+"x": 1848,
+"y": 840,
+"width": 22,
+"height": 14,
+"backgroundColor": "#fab005",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "line",
+"x": 1830,
+"y": 846,
+"points": [
+[
+0,
+0
+],
+[
+36,
+0
+]
+],
+"strokeColor": "#fab005",
+"strokeWidth": 2,
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "line",
+"x": 1894,
+"y": 852,
+"points": [
+[
+0,
+0
+],
+[
+36,
+0
+],
+[
+26,
+18
+],
+[
+10,
+18
+],
+[
+0,
+0
+]
+],
+"strokeColor": "#fab005",
+"backgroundColor": "#fab005",
+"fillStyle": "solid",
+"strokeWidth": 1,
+"roughness": 0,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "ellipse",
+"x": 1782,
+"y": 858,
+"width": 6,
+"height": 3,
+"backgroundColor": "#5c3a21",
+"strokeColor": "transparent",
+"strokeWidth": 1,
+"fillStyle": "solid",
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "line",
+"x": 1790,
+"y": 872,
+"points": [
+[
+0,
+0
+],
+[
+8,
+1
+]
+],
+"strokeColor": "#c2255c",
+"strokeWidth": 2,
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "line",
+"x": 1772,
+"y": 846,
+"points": [
+[
+0,
+0
+],
+[
+18,
+-16
+],
+[
+38,
+0
+]
+],
+"strokeColor": "#e64980",
+"strokeWidth": 4,
+"roughness": 0,
+"opacity": 100,
+"z": 62,
+"part": "woman-b"
+},
+{
+"type": "view",
+"x": 1390,
+"y": -10,
+"w": 920,
+"h": 1070
+}
+]

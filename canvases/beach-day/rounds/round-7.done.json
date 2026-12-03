@@ -1,0 +1,134 @@
+{
+ "canvas": "beach-day",
+ "round": 7,
+ "ids": [
+  "OXPMk5hN4qM9a4iBcrTaC",
+  "baKA_1Q4pxhhR97a45BDR",
+  "cO3q5d7WRnC2WeaE_iLpn",
+  "PCOnwdOut_5YJZdaAlA6k",
+  "CQBiNotNyfzIJ9eXg4x61",
+  "t0Ad70Na9BBzhST_vCAvo",
+  "1G_J-0uWlS3SbPBOoyKfL",
+  "DtGn_x5wYU7xNfjDeRPPl",
+  "x4bx0M0PJfob1Sx8RnM2b",
+  "iz_fiQCZ2rd42kd22Oc-p",
+  "Rm4-5vocsdgAxJGw7ZLz_",
+  "0dMil80RYZO3x2p9HKiJd",
+  "zfpXZjV-R8vT9OHrtrYKi",
+  "-IfE_m3W0LAPAuNeuWdmz",
+  "IxaVgHdSBkhKmNo1O8Fra",
+  "4ZE-xAp7KtYGnlyqWo4eT"
+ ],
+ "count": 16,
+ "drawn": [
+  [
+   2000,
+   698,
+   50,
+   40
+  ],
+  [
+   1984,
+   706,
+   24,
+   22
+  ],
+  [
+   2010,
+   702,
+   40,
+   36
+  ],
+  [
+   2044,
+   712,
+   12,
+   14
+  ],
+  [
+   2050,
+   704,
+   92,
+   30
+  ],
+  [
+   2126,
+   706,
+   52,
+   30
+  ],
+  [
+   2170,
+   720,
+   102,
+   6
+  ],
+  [
+   2170,
+   686,
+   100,
+   34
+  ],
+  [
+   2074,
+   718,
+   76,
+   14
+  ],
+  [
+   2066,
+   696,
+   22,
+   14
+  ],
+  [
+   2088,
+   696,
+   22,
+   14
+  ],
+  [
+   2070,
+   702,
+   36,
+   0
+  ],
+  [
+   2134,
+   708,
+   36,
+   18
+  ],
+  [
+   2022,
+   714,
+   6,
+   3
+  ],
+  [
+   2030,
+   728,
+   8,
+   1
+  ],
+  [
+   2120,
+   706,
+   28,
+   20
+  ]
+ ],
+ "intended": 16,
+ "viewport": {
+  "x": 850,
+  "y": -85,
+  "w": 2000,
+  "h": 1220,
+  "zoom": 0.8,
+  "screenW": 1600,
+  "screenH": 976
+ },
+ "drift": [],
+ "verified": true,
+ "at": "2026-12-03T11:18:50.447Z"
+}

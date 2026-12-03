@@ -1,0 +1,60 @@
+{
+ "frame": [
+  1400,
+  0,
+  900,
+  1050
+ ],
+ "maxCover": 0.04,
+ "regions": [
+  {
+   "name": "woman-a",
+   "box": [
+    1425,
+    710,
+    330,
+    64
+   ],
+   "z": 60
+  },
+  {
+   "name": "woman-b",
+   "box": [
+    1715,
+    820,
+    330,
+    66
+   ],
+   "z": 62
+  },
+  {
+   "name": "woman-c",
+   "box": [
+    1955,
+    680,
+    330,
+    62
+   ],
+   "z": 64
+  }
+ ],
+ "layers": {
+  "sky": 10,
+  "sun": 12,
+  "gulls": 15,
+  "far": 20,
+  "boat": 22,
+  "sea": 25,
+  "sparkle": 28,
+  "sand": 30,
+  "foam": 32,
+  "towels": 40,
+  "shadows": 42,
+  "props": 50,
+  "woman-a": 60,
+  "woman-b": 62,
+  "woman-c": 64,
+  "umbrella": 70,
+  "sign": 90
+ }
+}
